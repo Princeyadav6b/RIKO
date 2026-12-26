@@ -1,0 +1,14 @@
+# CAD, mesh, drawing and checks (source/). Python 3.10-3.12.
+# cadquery pulls in OCP (OpenCASCADE). On Windows/macOS, conda-forge is often easier:
+#   conda install -c conda-forge cadquery
+cadquery
+numpy
+scipy
+matplotlib
+pillow
+openpyxl
+ezdxf
+trimesh
+scikit-image
+reportlab
+mujoco

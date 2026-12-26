@@ -1,0 +1,11 @@
+# Simulation and training (training/). Needs an NVIDIA GPU for PPO training; CPU-only works for sim2sim tests.
+# Isaac Lab and Isaac Sim are installed separately from NVIDIA's instructions (see training/README.md).
+mujoco
+numpy
+onnx
+onnxruntime
+pyyaml
+torch
+tensordict
+rsl-rl-lib
+mediapy
