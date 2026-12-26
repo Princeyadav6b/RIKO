@@ -10,7 +10,7 @@
 [![Joints](https://img.shields.io/badge/body%20joints-29-blue.svg)](#key-numbers)
 [![Simulation](https://img.shields.io/badge/sim%20test-115%2F115-brightgreen.svg)](#walking-policy-simulation)
 
-<img src="renders/00_before_after.png" alt="RIKO V2 (left) and V3 (right)" width="760">
+<img src="renders/parts/00_exploded_robot.png" alt="RIKO V3 exploded view, all modules" width="760">
 
 </div>
 
@@ -66,6 +66,19 @@ Most open humanoid projects publish only a model, or only a control stack. RIKO 
 | **Exploded leg** | **Waving** |
 | <img src="renders/12_airflow.png" alt="Airflow" width="380"> | <img src="renders/13_face.png" alt="Face" width="380"> |
 | **Cooling airflow** | **Face display** |
+
+### Part-by-part renders
+
+Each module is rendered on its own from the CAD STEP files in `hardware/cad_step/`.
+
+| | | |
+|---|---|---|
+| <img src="renders/parts/01_Head.png" alt="Head" width="250"> | <img src="renders/parts/02_Neck.png" alt="Neck" width="250"> | <img src="renders/parts/03_Torso_Battery_Computer.png" alt="Chest, battery and computer" width="250"> |
+| **Head** | **Neck** | **Chest, battery and computer** |
+| <img src="renders/parts/04_Pelvis_Waist.png" alt="Pelvis and waist" width="250"> | <img src="renders/parts/05_Left_Arm_Hand.png" alt="Left arm and hand" width="250"> | <img src="renders/parts/06_Right_Arm_Hand.png" alt="Right arm and hand" width="250"> |
+| **Pelvis and waist** | **Left arm and hand** | **Right arm and hand** |
+| <img src="renders/parts/07_Left_Leg.png" alt="Left leg" width="250"> | <img src="renders/parts/08_Right_Leg.png" alt="Right leg" width="250"> | <img src="renders/parts/09_Outer_Covers.png" alt="Outer covers" width="250"> |
+| **Left leg** | **Right leg** | **Outer covers** |
 
 Renders are generated from the CAD in this repository. Use the [3D viewer](viewer/RIKO_viewer.html) to explore the robot interactively.
 
