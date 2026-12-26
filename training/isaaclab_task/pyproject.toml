@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "humanoid-v3-isaaclab"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = ["pyyaml"]
+
+[project.entry-points."isaaclab.tasks"]
+humanoid_v3 = "humanoid_v3_isaaclab"
+
+[tool.setuptools]
+packages = ["humanoid_v3_isaaclab"]

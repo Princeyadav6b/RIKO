@@ -1,0 +1,47 @@
+<!-- build_model.py se bana hai. Sim2sim aur viewer ke liye: robot + farsh + motor model. -->
+<mujoco model="humanoid_v3_scene">
+  <include file="humanoid_v3.xml"/>
+  <option timestep="0.005" integrator="implicitfast" iterations="10" ls_iterations="20"/>
+  <visual><headlight ambient="0.4 0.4 0.4" diffuse="0.5 0.5 0.5"/><global offwidth="1280" offheight="960" azimuth="130" elevation="-12"/></visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.93 0.95 0.97" rgb2="0.75 0.80 0.86" width="256" height="256"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.86 0.87 0.88" rgb2="0.78 0.79 0.81" width="256" height="256"/>
+    <material name="grid" texture="grid" texrepeat="1 1" texuniform="true"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 4" dir="0.3 0.3 -1" directional="true" castshadow="true"/>
+    <geom name="floor" type="plane" size="0 0 0.05" material="grid" condim="3" friction="0.8 0.005 0.0001"/>
+  </worldbody>
+  <actuator>
+    <dcmotor name="left_hip_yaw_joint" joint="left_hip_yaw_joint" input="pos" nominal="48 156.08 20.42" saturation="50 0 0" controller="100 0 5 0 0 46.8"/>
+    <dcmotor name="left_hip_roll_joint" joint="left_hip_roll_joint" input="pos" nominal="48 554.46 8.376" saturation="200 0 0" controller="250 0 14 0 0 46.8"/>
+    <dcmotor name="left_hip_pitch_joint" joint="left_hip_pitch_joint" input="pos" nominal="48 554.46 8.376" saturation="200 0 0" controller="250 0 14 0 0 46.8"/>
+    <dcmotor name="left_knee_joint" joint="left_knee_joint" input="pos" nominal="48 554.46 8.376" saturation="200 0 0" controller="300 0 14 0 0 46.8"/>
+    <dcmotor name="left_ankle_pitch_joint" joint="left_ankle_pitch_joint" input="pos" nominal="48 176.03 12.408" saturation="60 0 0" controller="89 0 4.45 0 0 46.8"/>
+    <dcmotor name="left_ankle_roll_joint" joint="left_ankle_roll_joint" input="pos" nominal="48 161.35 13.537" saturation="35 0 0" controller="75 0 3.74 0 0 46.8"/>
+    <dcmotor name="right_hip_yaw_joint" joint="right_hip_yaw_joint" input="pos" nominal="48 156.08 20.42" saturation="50 0 0" controller="100 0 5 0 0 46.8"/>
+    <dcmotor name="right_hip_roll_joint" joint="right_hip_roll_joint" input="pos" nominal="48 554.46 8.376" saturation="200 0 0" controller="250 0 14 0 0 46.8"/>
+    <dcmotor name="right_hip_pitch_joint" joint="right_hip_pitch_joint" input="pos" nominal="48 554.46 8.376" saturation="200 0 0" controller="250 0 14 0 0 46.8"/>
+    <dcmotor name="right_knee_joint" joint="right_knee_joint" input="pos" nominal="48 554.46 8.376" saturation="200 0 0" controller="300 0 14 0 0 46.8"/>
+    <dcmotor name="right_ankle_pitch_joint" joint="right_ankle_pitch_joint" input="pos" nominal="48 176.03 12.408" saturation="60 0 0" controller="89 0 4.45 0 0 46.8"/>
+    <dcmotor name="right_ankle_roll_joint" joint="right_ankle_roll_joint" input="pos" nominal="48 161.35 13.537" saturation="35 0 0" controller="75 0 3.74 0 0 46.8"/>
+    <dcmotor name="waist_yaw_joint" joint="waist_yaw_joint" input="pos" nominal="48 83.426 13.09" saturation="35 0 0" controller="120 0 4.8 0 0 46.8"/>
+    <dcmotor name="neck_yaw_joint" joint="neck_yaw_joint" input="pos" nominal="48 10.985 50.27" saturation="5 0 0" controller="15 0 0.8 0 0 46.8"/>
+    <dcmotor name="neck_pitch_joint" joint="neck_pitch_joint" input="pos" nominal="48 28.008 32.99" saturation="12 0 0" controller="30 0 1.5 0 0 46.8"/>
+    <dcmotor name="left_shoulder_pitch_joint" joint="left_shoulder_pitch_joint" input="pos" nominal="48 156.08 20.42" saturation="50 0 0" controller="60 0 4 0 0 46.8"/>
+    <dcmotor name="left_shoulder_roll_joint" joint="left_shoulder_roll_joint" input="pos" nominal="48 83.426 13.09" saturation="35 0 0" controller="60 0 4 0 0 46.8"/>
+    <dcmotor name="left_shoulder_yaw_joint" joint="left_shoulder_yaw_joint" input="pos" nominal="48 83.426 13.09" saturation="30 0 0" controller="30 0 1.5 0 0 46.8"/>
+    <dcmotor name="left_elbow_joint" joint="left_elbow_joint" input="pos" nominal="48 83.426 13.09" saturation="30 0 0" controller="40 0 2 0 0 46.8"/>
+    <dcmotor name="left_wrist_roll_joint" joint="left_wrist_roll_joint" input="pos" nominal="48 28.008 32.99" saturation="12 0 0" controller="20 0 1 0 0 46.8"/>
+    <dcmotor name="left_wrist_pitch_joint" joint="left_wrist_pitch_joint" input="pos" nominal="48 28.008 32.99" saturation="12 0 0" controller="20 0 1 0 0 46.8"/>
+    <dcmotor name="left_wrist_yaw_joint" joint="left_wrist_yaw_joint" input="pos" nominal="48 10.985 50.27" saturation="5 0 0" controller="10 0 0.5 0 0 46.8"/>
+    <dcmotor name="right_shoulder_pitch_joint" joint="right_shoulder_pitch_joint" input="pos" nominal="48 156.08 20.42" saturation="50 0 0" controller="60 0 4 0 0 46.8"/>
+    <dcmotor name="right_shoulder_roll_joint" joint="right_shoulder_roll_joint" input="pos" nominal="48 83.426 13.09" saturation="35 0 0" controller="60 0 4 0 0 46.8"/>
+    <dcmotor name="right_shoulder_yaw_joint" joint="right_shoulder_yaw_joint" input="pos" nominal="48 83.426 13.09" saturation="30 0 0" controller="30 0 1.5 0 0 46.8"/>
+    <dcmotor name="right_elbow_joint" joint="right_elbow_joint" input="pos" nominal="48 83.426 13.09" saturation="30 0 0" controller="40 0 2 0 0 46.8"/>
+    <dcmotor name="right_wrist_roll_joint" joint="right_wrist_roll_joint" input="pos" nominal="48 28.008 32.99" saturation="12 0 0" controller="20 0 1 0 0 46.8"/>
+    <dcmotor name="right_wrist_pitch_joint" joint="right_wrist_pitch_joint" input="pos" nominal="48 28.008 32.99" saturation="12 0 0" controller="20 0 1 0 0 46.8"/>
+    <dcmotor name="right_wrist_yaw_joint" joint="right_wrist_yaw_joint" input="pos" nominal="48 10.985 50.27" saturation="5 0 0" controller="10 0 0.5 0 0 46.8"/>
+  </actuator>
+  <keyframe><key name="home" qpos="0 0 0.8454 1 0 0 0 0 0 -0.25 0.5 -0.25 0 -0 -0 -0.25 0.5 -0.25 -0 0 0 0 0 0.15 0 -0.5 0 0 0 0 -0.15 -0 -0.5 -0 0 -0" ctrl="0 0 -0.25 0.5 -0.25 0 -0 -0 -0.25 0.5 -0.25 -0 0 0 0 0 0.15 0 -0.5 0 0 0 0 -0.15 -0 -0.5 -0 0 -0"/></keyframe>
+</mujoco>

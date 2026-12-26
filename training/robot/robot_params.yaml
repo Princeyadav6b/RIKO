@@ -1,0 +1,88 @@
+# Humanoid V3 - ek hi jagah saare numbers. MJCF, URDF, mjlab, Isaac Lab aur ROS 2 sab yahin se padhte hain.
+# Badlav karne ke baad:  python build_model.py
+# Frame: x = aage, y = robot ka left, z = upar. Units: N.m, rad, kg.m2, m.
+
+# --- motor (output shaft par, gearbox ke baad) ---------------------------------
+# peak, cont : RobStride manual / hamari mounting mein continuous
+# noload     : 48 V par rad/s.   corner : manual ke T-N curve mein jahan tak peak torque milta hai (rad/s)
+# armature, damping, friction : RS00/RS03 bench par naape hue (MotomindKR/bello-stack PR 157).
+#                               RS04, RS05 aur 10P ANDAZA hain - apne motor par naap kar badlein.
+#   10P: cont = khade hue (manual). no-load 125 rpm manual ki line se; usi manual ka T-N curve 313 rpm tak jaata hai,
+#        isliye kam wala number liya. corner manual mein nahi hai, andaza hai.
+# vel_range  : CAN feedback frame mein speed ki had (rad/s). Isse upar ki speed feedback mein kat jaati hai.
+motors:
+  RS00: {peak: 14.0,  cont: 5.0,  noload: 32.99, corner: 16.5, armature: 0.0203, damping: 0.0059, friction: 0.098, vel_range: 33}
+  RS03: {peak: 60.0,  cont: 20.0, noload: 20.42, corner: 12.57, armature: 0.0629, damping: 0.0254, friction: 0.27, vel_range: 20}
+  RS04: {peak: 120.0, cont: 34.0, noload: 20.94, corner: 9.95, armature: 0.13,   damping: 0.048,  friction: 0.60, vel_range: 15}
+  RS05: {peak: 5.5,   cont: 1.8,  noload: 50.27, corner: 25.1, armature: 0.009,  damping: 0.0022, friction: 0.028, vel_range: 50}
+  10P:  {peak: 42.0,  cont: 9.5,  noload: 13.09, corner: 6.5,  armature: 0.04,   damping: 0.03,   friction: 0.30, vel_range: 13}
+
+battery_v: 46.8        # 13S pack nominal. No-load speed isi ke hisaab se ghatti hai
+gear_eff: 0.97         # 2.5:1 planetary (hip roll, hip pitch, ghutna)
+
+# Takhna: 2 x 10P crank + rod se. joint_torque = J^T * motor_torque, motor_speed = J * joint_speed
+# J linkage ki geometry se, takhna -0.25 rad ke paas. Poora hisaab: joint_map.py
+# kp aur kd dono motor par ek hi hote hain, isliye joint par: kp_pitch = 2*Jp^2*motor_kp, kp_roll = 2*Jr^2*motor_kp
+ankle: {Jp: 1.055, Jr: 0.967, motor_kp: 40.0, motor_kd: 2.0}
+
+# --- joints -------------------------------------------------------------------
+# cad   : humanoid_v3_mujoco.xml mein CAD ka naam (L/R)
+# range : left side, rad.  Roll aur yaw right side par ulte ho jaate hain (mirror: true)
+# effort: training mein torque ki had. Hip/ghutna 200 N.m rakha hai (motor + gear 291 tak de sakte hain),
+#         taaki gear par rozana peak load na aaye.
+# kp, kd: JOINT side. Motor ko bhejne se pehle gear^2 se bhaag dein (joint_map.py karta hai)
+# policy: true = neural network chalata hai. false = PD usse apni jagah par rakhta hai (haath aur gardan ka kaam alag hai)
+joints:
+  hip_yaw:        {cad: hip_yaw,  motor: RS03, gear: 1.0, axis: z, range: [-0.5236, 0.4363], mirror: true,  effort: 50,  kp: 100, kd: 5.0,  q0: 0.0,   policy: true}
+  hip_roll:       {cad: hip_roll, motor: RS04, gear: 2.5, axis: x, range: [-0.0698, 0.6109], mirror: true,  effort: 200, kp: 250, kd: 14.0, q0: 0.0,   policy: true}
+  hip_pitch:      {cad: thigh,    motor: RS04, gear: 2.5, axis: y, range: [-1.7453, 0.3840], mirror: false, effort: 200, kp: 250, kd: 14.0, q0: -0.25, policy: true}
+  knee:           {cad: shin,     motor: RS04, gear: 2.5, axis: y, range: [0.0, 1.8326],     mirror: false, effort: 200, kp: 300, kd: 14.0, q0: 0.5,   policy: true}
+  ankle_pitch:    {cad: ankle,    motor: 10P,  gear: ankle, axis: y, range: [-0.7854, 0.4363], mirror: false, effort: 60, kp: 89,  kd: 4.45,  q0: -0.25, policy: true}
+  ankle_roll:     {cad: foot,     motor: 10P,  gear: ankle, axis: x, range: [-0.2618, 0.2618], mirror: true,  effort: 35, kp: 75, kd: 3.74,  q0: 0.0,   policy: true}
+  shoulder_pitch: {cad: sh_pitch, motor: RS03, gear: 1.0, axis: y, range: [-2.9671, 0.7854], mirror: false, effort: 50,  kp: 60,  kd: 4.0,  q0: 0.0,   policy: true}
+  shoulder_roll:  {cad: sh_roll,  motor: 10P,  gear: 1.0, axis: x, range: [0.0, 2.4435],     mirror: true,  effort: 35,  kp: 60,  kd: 4.0,  q0: 0.15,  policy: true}
+  shoulder_yaw:   {cad: uarm,     motor: 10P,  gear: 1.0, axis: z, range: [-1.5708, 1.5708], mirror: true,  effort: 30,  kp: 30,  kd: 1.5,  q0: 0.0,   policy: true}
+  elbow:          {cad: farm,     motor: 10P,  gear: 1.0, axis: y, range: [-1.9199, 0.0],    mirror: false, effort: 30,  kp: 40,  kd: 2.0,  q0: -0.5,  policy: true}
+  wrist_roll:     {cad: wroll,    motor: RS00, gear: 1.0, axis: z, range: [-1.5708, 1.5708], mirror: true,  effort: 12,  kp: 20,  kd: 1.0,  q0: 0.0,   policy: false}
+  wrist_pitch:    {cad: wpitch,   motor: RS00, gear: 1.0, axis: y, range: [-0.6981, 0.6981], mirror: false, effort: 12,  kp: 20,  kd: 1.0,  q0: 0.0,   policy: false}
+  wrist_yaw:      {cad: hand,     motor: RS05, gear: 1.0, axis: x, range: [-0.7854, 0.7854], mirror: true,  effort: 5,   kp: 10,  kd: 0.5,  q0: 0.0,   policy: false}
+centre_joints:
+  waist_yaw:      {cad: torso,    motor: 10P,  gear: 1.0, axis: z, range: [-1.0472, 1.0472], effort: 35, kp: 120, kd: 4.8, q0: 0.0, policy: true}
+  neck_yaw:       {cad: neck_yaw, motor: RS05, gear: 1.0, axis: z, range: [-1.2217, 1.2217], effort: 5,  kp: 15,  kd: 0.8, q0: 0.0, policy: false}
+  neck_pitch:     {cad: head,     motor: RS00, gear: 1.0, axis: y, range: [-0.3491, 0.4363], effort: 12, kp: 30,  kd: 1.5, q0: 0.0, policy: false}
+
+action_scale: 0.25     # q_target = q0 + 0.25 * action
+policy_hz: 50
+sim_dt: 0.005          # 200 Hz physics, 4 step per action
+
+# CAN map (wiring sheet se). [bus, node]. Takhna: A aur B dono motor
+can:
+  right_shoulder_pitch: [0, 1]
+  right_shoulder_roll:  [0, 2]
+  right_shoulder_yaw:   [0, 3]
+  right_elbow:          [0, 4]
+  right_wrist_roll:     [0, 5]
+  right_wrist_pitch:    [0, 6]
+  right_wrist_yaw:      [0, 7]
+  right_hip_yaw:        [1, 1]
+  right_hip_roll:       [1, 2]
+  right_hip_pitch:      [1, 3]
+  right_knee:           [2, 1]
+  right_ankle_A:        [2, 2]
+  right_ankle_B:        [2, 3]
+  neck_yaw:             [3, 1]
+  neck_pitch:           [3, 2]
+  waist_yaw:            [4, 1]
+  left_knee:            [6, 1]
+  left_ankle_A:         [6, 2]
+  left_ankle_B:         [6, 3]
+  left_hip_yaw:         [7, 1]
+  left_hip_roll:        [7, 2]
+  left_hip_pitch:       [7, 3]
+  left_shoulder_pitch:  [8, 1]
+  left_shoulder_roll:   [8, 2]
+  left_shoulder_yaw:    [8, 3]
+  left_elbow:           [8, 4]
+  left_wrist_roll:      [8, 5]
+  left_wrist_pitch:     [8, 6]
+  left_wrist_yaw:       [8, 7]
