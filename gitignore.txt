@@ -1,0 +1,7 @@
+# Large CAD archives: publish them as GitHub Release assets, not in git history
+hardware/cad_step/*.zip
+# Python and build junk
+__pycache__/
+*.pyc
+*.egg-info/
+logs/
